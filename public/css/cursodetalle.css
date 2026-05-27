@@ -1,0 +1,215 @@
+:root {
+    --primary: #000000;
+    --secondary: #0059bb;
+    --secondary-container: #0070ea;
+    --tertiary-container: #cba72f;
+    --surface: #f8f9fa;
+    --on-surface: #191c1d;
+    --on-surface-variant: #44474d;
+    --outline-variant: #c5c6cd;
+    --background: #f8f9fa;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--on-surface);
+}
+
+.font-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+.navbar {
+    background-color: rgba(248, 249, 250, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
+    padding: 1rem 0;
+}
+
+.nav-link {
+    color: var(--on-surface-variant);
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+.nav-link.active {
+    color: var(--secondary) !important;
+    font-weight: 700;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: #000;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+.video-overlay-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--tertiary-container);
+    z-index: 2;
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background-color: var(--secondary-container);
+    color: white;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.play-button:hover {
+    transform: scale(1.05);
+}
+
+.video-controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.video-container:hover .video-controls {
+    opacity: 1;
+}
+
+.custom-tabs {
+    border-bottom: 1px solid var(--outline-variant);
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.tab-item {
+    padding-bottom: 1rem;
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-item.active {
+    color: var(--secondary);
+    border-bottom-color: var(--secondary);
+}
+
+.course-sidebar {
+    background: white;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(197, 198, 205, 0.3);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    background-color: var(--surface);
+    border-bottom: 1px solid rgba(197, 198, 205, 0.3);
+}
+
+.lesson-item {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.lesson-item:hover {
+    background-color: #f1f3f5;
+}
+
+.lesson-item.active {
+    background-color: rgba(0, 112, 234, 0.05);
+    border: 1px solid rgba(0, 89, 187, 0.2);
+}
+
+.resource-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(197, 198, 205, 0.3);
+    transition: all 0.3s;
+    height: 100%;
+}
+
+.resource-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.resource-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0, 112, 234, 0.1);
+    color: var(--secondary);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.resource-card:hover .resource-icon {
+    background-color: var(--secondary);
+    color: white;
+}
+
+footer {
+    background-color: #2e3132;
+    color: #f0f1f2;
+    padding: 3rem 0;
+}
+
+.badge-custom {
+    background-color: rgba(0, 112, 234, 0.1);
+    color: var(--secondary);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-nav {
+        padding-top: 1rem;
+    }
+}
