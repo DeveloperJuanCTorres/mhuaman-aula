@@ -121,47 +121,84 @@
                             <h3 class="h2 mb-2">Crear Cuenta</h3>
                             <p class="text-muted">Eleve su perfil profesional hoy mismo.</p>
                         </div>
-                        <form>
+                        <form id="registerForm" method="POST" action="{{ route('register') }}">
+
+                            @csrf
+
                             <div class="mb-3">
+
                                 <label class="form-label small fw-bold text-muted" for="full_name">Nombre Completo</label>
                                 <div class="input-group-custom">
                                     <span class="material-symbols-outlined">person</span>
-                                    <input class="form-control form-control-custom" id="full_name" placeholder="Ej. Juan Pérez" type="text" />
+                                    <input class="form-control form-control-custom"
+                                            type="text"
+                                            id="full_name"
+                                            name="name"
+                                            placeholder="Ej. Juan Pérez"
+                                            required>
                                 </div>
+
                             </div>
+
                             <div class="mb-3">
+
                                 <label class="form-label small fw-bold text-muted" for="email">Correo Electrónico</label>
                                 <div class="input-group-custom">
                                     <span class="material-symbols-outlined">mail</span>
-                                    <input class="form-control form-control-custom" id="email" placeholder="ejemplo@correo.com" type="email" />
+                                    <input 
+                                        class="form-control form-control-custom"
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="ejemplo@correo.com"
+                                        required>
                                 </div>
+
                             </div>
+
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-muted" for="password">Contraseña</label>
+
+                                <label class="form-label">Contraseña</label>                                
                                 <div class="input-group-custom">
                                     <span class="material-symbols-outlined">lock</span>
-                                    <input class="form-control form-control-custom" id="password" placeholder="••••••••" type="password" />
-                                    <button class="btn border-0 position-absolute end-0 top-50 translate-middle-y text-muted px-3" type="button">
-                                        <span class="material-symbols-outlined">visibility</span>
-                                    </button>
+                                    <input 
+                                        class="form-control form-control-custom"
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        placeholder="••••••••"
+                                        required>
                                 </div>
-                                <div class="form-text small fst-italic text-muted mt-2">Debe tener al menos 8 caracteres con un carácter especial.</div>
+
                             </div>
+
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-muted" for="password_confirm">Confirmar Contraseña</label>
+
+                                <label class="form-label">Confirmar contraseña</label>
                                 <div class="input-group-custom">
                                     <span class="material-symbols-outlined">verified_user</span>
-                                    <input class="form-control form-control-custom" id="password_confirm" placeholder="••••••••" type="password" />
+                                    <input 
+                                        class="form-control form-control-custom"
+                                        type="password"
+                                        id="password_confirm"
+                                        name="password_confirmation"
+                                        placeholder="••••••••"
+                                        required>
+
                                 </div>
+
                             </div>
-                            <div class="form-check mb-4 mt-4">
-                                <input class="form-check-input" id="terms" style="cursor: pointer;" type="checkbox" value="" />
-                                <label class="form-check-label small text-muted" for="terms" style="cursor: pointer;">
-                                    Acepto los <a class="text-decoration-none fw-bold" href="#" style="color: var(--secondary);">Términos de Servicio</a> y la <a class="text-decoration-none fw-bold" href="#" style="color: var(--secondary);">Política de Privacidad</a>.
-                                </label>
-                            </div>
-                            <button class="btn btn-primary-custom w-100 text-white border-0 shadow-sm mb-4" type="submit">CREAR CUENTA</button>
+
+                            <button
+                                class="btn btn-primary-custom w-100 text-white border-0 shadow-sm mb-4"
+                                type="submit">
+
+                                CREAR CUENTA
+
+                            </button>
+
                         </form>
+                        
                         <!-- <div class="divider mb-4">O REGÍSTRATE CON</div>
                         <div class="row g-3 mb-4">
                             <div class="col-6">
@@ -199,9 +236,76 @@
 <footer class="py-4 border-top bg-white bg-opacity-50 mt-auto">
     <div class="container text-center">
         <p class="small text-muted mb-0">
-            © 2024 M HUAMAN Academy. Todos los derechos reservados.
+            © 2026 MH Capacitaciones. Todos los derechos reservados.| Creado por <a href="https://grupotyg.pe/">Grupo TyG</a>
         </p>
     </div>
 </footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $("#registerForm").submit(function(e){
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url: "/register",
+
+            type: "POST",
+
+            data: $(this).serialize(),
+
+            headers:{
+                'X-Requested-With':'XMLHttpRequest'
+            },
+
+            success:function(res){
+
+                Swal.fire({
+
+                    toast:true,
+                    position:"top-end",
+                    icon:"success",
+                    title:res.message,
+                    showConfirmButton:false,
+                    timer:2500
+
+                });
+
+                setTimeout(function(){
+
+                    location.reload();
+
+                }, 1000);
+
+            },
+
+            error:function(xhr){
+
+                let mensaje="Ocurrió un error.";
+
+                if(xhr.responseJSON && xhr.responseJSON.errors){
+
+                    mensaje=Object.values(xhr.responseJSON.errors)
+                    .flat()
+                    .join("<br>");
+
+                }
+
+                Swal.fire({
+
+                    icon:"error",
+                    title:"No se pudo registrar",
+                    html:mensaje
+
+                });
+
+            }
+
+        });
+
+    });
+</script>
 
 @endsection
